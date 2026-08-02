@@ -19,7 +19,7 @@ def load_model():
             MODEL_DATA = pickle.load(f)
         print(f"✓ Model loaded  ({MODEL_DATA['best_name']})")
     else:
-        print("⚠  models/churn_model.pkl not found — run train_model.py first")
+        print("⚠ models/churn_model.pkl not found — run train_model.py first")
 
 load_model()
 
@@ -97,7 +97,7 @@ def index():
                            results=MODEL_DATA["results"] if MODEL_DATA else {},
                            model_loaded=MODEL_DATA is not None)
 
-@app.route("/predict", methods=["POST"])
+@app.route("/predict", methods=["POST"]) 
 def predict():
     if not MODEL_DATA:
         return jsonify({"error": "Model not loaded"}), 500
